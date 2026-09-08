@@ -36,7 +36,7 @@ ConfigData.CONSTANTS = {
 
     -- Midnight enchantable slots. Neck, wrist, hands, belt, cloak, and trinkets
     -- are not enchanted this expansion. Off-hand holdables and shields are skipped in GearUtils.
-    -- Revisit this list on patch day (see Data/SeasonData.lua and README).
+    -- Revisit this list on patch day (see Data/SeasonData.lua and Data/SpecData.lua).
     ENCHANTABLE_SLOTS = {
         [1] = true,   -- Head
         [3] = true,   -- Shoulder

@@ -2,7 +2,7 @@
 GemData.lua - Mr. Mythical Gear Check Gem Database
 
 Purpose: Database of gem ranks for validation (checking if high-rank gems are equipped)
-Dependencies: SeasonData (expansion tag), EnchantmentsData
+Dependencies: SpecData (primary-stat inference), SeasonData (expansion tag), EnchantmentsData
 Author: Braunerr
 --]]
 
@@ -52,7 +52,7 @@ local function buildGemRanksFromEntries()
     local singleStatSet = {}
     local primaryStatById = {}
     local expansion = getCurrentExpansion()
-    local season = MrMythicalGearCheck.SeasonData
+    local spec = MrMythicalGearCheck.SpecData
 
     for _, entry in ipairs(getEnchantmentsEntries()) do
         if entry and entry.expansion == expansion and entry.itemId and entry.slot == "socket" and entry.socketType == "PRISMATIC" then
@@ -73,8 +73,8 @@ local function buildGemRanksFromEntries()
                 table.insert(rank2, entry.itemId)
             end
 
-            if season and season.InferGemPrimaryStat then
-                local primary = season:InferGemPrimaryStat(entry)
+            if spec and spec.InferGemPrimaryStat then
+                local primary = spec:InferGemPrimaryStat(entry)
                 if primary then
                     primaryStatById[entry.itemId] = primary
                 end

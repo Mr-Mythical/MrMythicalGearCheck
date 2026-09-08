@@ -2,7 +2,7 @@
 EnchantData.lua - Mr. Mythical Gear Check Enchant Database
 
 Purpose: Database of enchant ranks for validation (checking if high-rank enchants are equipped)
-Dependencies: SeasonData (expansion tag), EnchantmentsData
+Dependencies: SpecData (via SeasonData enchant inference), SeasonData (expansion tag), EnchantmentsData
 Author: Braunerr
 --]]
 

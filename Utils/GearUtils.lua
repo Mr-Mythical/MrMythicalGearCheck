@@ -2,7 +2,7 @@
 GearUtils.lua - Mr. Mythical Gear Check Utilities
 
 Purpose: Utilities for inspecting and analyzing player gear for validation
-Dependencies: ConfigData, SeasonData, GearData, EnchantData, GemData, TooltipUtils
+Dependencies: ConfigData, SpecData, SeasonData, GearData, EnchantData, GemData, TooltipUtils
 Author: Braunerr
 --]]
 
@@ -57,20 +57,20 @@ local function specAwareEnabled(config)
 end
 
 local function addWrongStatIssue(issues, issueType, requiredStat, unitStat, kind)
-    local season = getDependency("SeasonData")
-    if not season or not season.PrimaryStatsCompatible then
+    local spec = getDependency("SpecData")
+    if not spec or not spec.PrimaryStatsCompatible then
         return
     end
-    if season:PrimaryStatsCompatible(requiredStat, unitStat) then
+    if spec:PrimaryStatsCompatible(requiredStat, unitStat) then
         return
     end
     table.insert(issues, {
         type = issueType,
         message = string.format(
             "%s %s on a %s spec",
-            season:GetPrimaryStatLabel(requiredStat),
+            spec:GetPrimaryStatLabel(requiredStat),
             kind or "stat",
-            season:GetPrimaryStatLabel(unitStat)
+            spec:GetPrimaryStatLabel(unitStat)
         )
     })
 end
@@ -181,8 +181,8 @@ local EnchantValidationRule = {
                 end
 
                 if specAwareEnabled(config) and enchantData.GetEnchantPrimaryStat then
-                    local season = getDependency("SeasonData")
-                    local unitStat = season and season.GetUnitPrimaryStat and season:GetUnitPrimaryStat(unit or "player")
+                    local spec = getDependency("SpecData")
+                    local unitStat = spec and spec.GetUnitPrimaryStat and spec:GetUnitPrimaryStat(unit or "player")
                     local enchantStat = enchantData:GetEnchantPrimaryStat(itemAnalysis.enchant.id)
                     addWrongStatIssue(issues, ISSUE_TYPES.WRONG_STAT_ENCHANT, enchantStat, unitStat, "enchant")
                 end
@@ -224,10 +224,12 @@ local GemValidationRule = {
             local minGemRank = config:GetMinGemRank() or 2
             local gearData = getDependency("GearData")
             local slotName = gearData and gearData.SLOT_NAMES and gearData.SLOT_NAMES[slotId] or "Unknown Slot"
-            local season = getDependency("SeasonData")
             local unitStat = nil
-            if specAwareEnabled(config) and season and season.GetUnitPrimaryStat then
-                unitStat = season:GetUnitPrimaryStat(unit or "player")
+            if specAwareEnabled(config) then
+                local spec = getDependency("SpecData")
+                if spec and spec.GetUnitPrimaryStat then
+                    unitStat = spec:GetUnitPrimaryStat(unit or "player")
+                end
             end
 
             for _, gem in ipairs(itemAnalysis.gems) do
